@@ -1,6 +1,13 @@
 # Overview
 
-This is a Flask-based web application implementing a role-based authentication system. The application provides user registration and login functionality with support for multiple user roles (admin, user, doctor). It uses Flask-Login for session management and SQLAlchemy for database operations with a SQLite backend.
+This is a Flask-based clinic appointment system with role-based authentication. The application provides user registration and login functionality with support for multiple user roles (admin, user, doctor). After login, users access a clinic appointment dashboard. It uses Flask-Login for session management and SQLAlchemy for database operations with a SQLite backend.
+
+# Recent Changes
+
+**September 29, 2025**
+- Updated dashboard to display clinic appointment system interface with stat cards and appointment sections
+- Changed color palette from purple gradient to white background with blue accents (#2563eb)
+- Added clinic-themed header and improved dashboard layout with responsive grid design
 
 # User Preferences
 
@@ -28,9 +35,10 @@ Preferred communication style: Simple, everyday language.
 
 ## Frontend Architecture
 - **Template Engine**: Jinja2 (Flask's default)
-- **Styling**: Inline CSS with modern gradient backgrounds and clean card-based layouts
-- **Pages**: Login, Register, and Dashboard views
+- **Styling**: Inline CSS with white background and blue accents (#2563eb), clean card-based layouts
+- **Pages**: Login, Register, and Clinic Dashboard views
 - **Design Pattern**: Server-side rendering with form-based interactions
+- **Color Palette**: White (#ffffff) background, light gray (#f5f7fa) page background, blue primary (#2563eb), blue hover (#1d4ed8)
 
 ## Session Management
 - **Secret Key**: Configurable via `SESSION_SECRET` environment variable with fallback to development key
@@ -40,6 +48,7 @@ Preferred communication style: Simple, everyday language.
 - **Root Route**: Redirects authenticated users to dashboard, others to login
 - **Registration**: Validates role selection, checks for duplicate emails, creates new users
 - **Protected Routes**: Dashboard and other authenticated routes use `@login_required` decorator
+- **Dashboard**: Displays clinic appointment system interface with stats, upcoming appointments, and user information
 
 # External Dependencies
 
